@@ -1,0 +1,21 @@
+FROM jenkins/jenkins:lts
+
+USER root
+
+RUN apt-get update && \
+    apt-get install -y maven docker.io && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN usermod -aG docker jenkins
+
+RUN chmod 666 /var/run/docker.sock || true
+
+USER jenkins
+
+ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
+
+COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
+RUN jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt
+
+ENV CASC_JENKINS_CONFIG=/var/jenkins_casc/jenkins.yaml
+COPY jenkins.yaml /var/jenkins_casc/jenkins.yaml
