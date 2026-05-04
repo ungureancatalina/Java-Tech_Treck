@@ -12,7 +12,8 @@ import static org.junit.jupiter.api.Assertions.fail;
         "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
         "spring.flyway.enabled=false",
         "spring.jpa.hibernate.ddl-auto=create-drop",
-        "jwt.secret=AceastaParolaFalsaEstePentruTeste123!"
+        "jwt.secret=AceastaParolaFalsaEstePentruTeste123!",
+        "jwt.expiration-ms=3600000"
 })
 @ActiveProfiles("test")
 class DemoApplicationTests {
