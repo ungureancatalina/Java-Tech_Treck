@@ -21,7 +21,6 @@ pipeline {
                            sh "mvn sonar:sonar -Dsonar.projectKey=Krumpi-Project -Dsonar.host.url=http://sonarqube-krumpi:9000"
                         }
                     }
-
                 timeout(time: 10, unit: 'MINUTES') {
                     script {
                         def qg = waitForQualityGate()
