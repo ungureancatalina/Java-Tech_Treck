@@ -10,9 +10,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ro.krumpi.demo.dto.account.AccountRequestStatusDTO;
 import ro.krumpi.demo.dto.account.AskAccountRequestDTO;
-import ro.krumpi.demo.model.auth.AccountRequest;
-import ro.krumpi.demo.model.auth.AccountRequestStatus;
-import ro.krumpi.demo.model.auth.Role;
+import ro.krumpi.common.model.AccountRequest;
+import ro.krumpi.common.model.AccountRequestStatus;
+import ro.krumpi.common.model.Role;
 import ro.krumpi.demo.repository.AccountRequestRepository;
 import ro.krumpi.demo.service.AccountRequestService;
 

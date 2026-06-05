@@ -10,9 +10,11 @@ import ro.krumpi.demo.service.EmployeeService;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
 
 @SpringBootApplication
 @EnableScheduling
+@EntityScan(basePackages = {"ro.krumpi.demo.model", "ro.krumpi.common.model"})
 public class DemoApplication {
 
     public static void main(String[] args) {

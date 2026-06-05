@@ -5,7 +5,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ro.krumpi.demo.dto.account.AdminReviewAccountRequestDTO;
-import ro.krumpi.demo.model.auth.AccountRequest;
+import ro.krumpi.common.model.AccountRequest;
 import ro.krumpi.demo.service.AccountRequestService;
 
 import java.util.List;

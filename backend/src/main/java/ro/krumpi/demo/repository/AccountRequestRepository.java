@@ -1,7 +1,7 @@
 package ro.krumpi.demo.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import ro.krumpi.demo.model.auth.AccountRequest;
+import ro.krumpi.common.model.AccountRequest;
 
 import java.util.Optional;
 

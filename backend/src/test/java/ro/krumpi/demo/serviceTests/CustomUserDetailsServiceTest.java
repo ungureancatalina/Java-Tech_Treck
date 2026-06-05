@@ -8,8 +8,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import ro.krumpi.demo.config.CustomUserDetailsService;
-import ro.krumpi.demo.model.auth.Role;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.Role;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.repository.UserAccountRepository;
 
 import java.util.Optional;

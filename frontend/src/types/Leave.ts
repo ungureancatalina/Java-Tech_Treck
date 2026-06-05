@@ -9,10 +9,14 @@ export interface LeaveRequestType {
     endDate: string;
     requestedDays: number;
     status: LeaveStatus;
+    reason?: string;
+    leaveType?: string;
 }
 
 export interface LeaveRequestDTO {
     employeeId: number;
     startDate: string;
     endDate: string;
+    reason?: string;
+    leaveType?: string;
 }

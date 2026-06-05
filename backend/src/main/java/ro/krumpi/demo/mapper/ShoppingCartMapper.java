@@ -2,7 +2,7 @@ package ro.krumpi.demo.mapper;
 
 import ro.krumpi.demo.dto.stock.CartItemDTO;
 import ro.krumpi.demo.dto.stock.ShoppingCartDTO;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.stock.CartItem;
 import ro.krumpi.demo.model.stock.Product;
 import ro.krumpi.demo.model.stock.ShoppingCart;

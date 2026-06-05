@@ -1,12 +1,7 @@
-package ro.krumpi.demo.model.auth;
+package ro.krumpi.common.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import ro.krumpi.demo.model.employee.Employee;
-import ro.krumpi.demo.model.stock.Product;
-
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 @Table(name = "users")
@@ -32,5 +27,5 @@ public class UserAccount {
 
     @ManyToOne
     @JoinColumn(name = "managed_by_employee_id")
-    private UserAccount  managedBy;
+    private UserAccount managedBy;
 }

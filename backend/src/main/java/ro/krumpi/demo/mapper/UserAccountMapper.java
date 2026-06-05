@@ -1,8 +1,8 @@
 package ro.krumpi.demo.mapper;
 
 import ro.krumpi.demo.dto.account.UserAccountDTO;
-import ro.krumpi.demo.model.auth.Role;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.Role;
+import ro.krumpi.common.model.UserAccount;
 
 public class UserAccountMapper {
 

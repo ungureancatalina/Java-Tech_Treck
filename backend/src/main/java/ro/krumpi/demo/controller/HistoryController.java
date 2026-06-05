@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ro.krumpi.demo.dto.shopping.InvoiceDTO;
 import ro.krumpi.demo.dto.shopping.InvoiceItemDTO;
 import ro.krumpi.demo.dto.shopping.PaymentDTO;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.shopping.InvoiceRecord;
 import ro.krumpi.demo.model.shopping.Payment;
 import ro.krumpi.demo.repository.InvoiceRecordRepository;

@@ -1,9 +1,7 @@
-package ro.krumpi.demo.model.auth;
+package ro.krumpi.common.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "account_request")

@@ -8,6 +8,7 @@ import type { AccountRequestType } from "../types/AccountRequest";
 import type {OrderSummaryDTO, InvoiceDTO, PaymentDTO} from "../types/Invoice";
 import type { ShoppingCartDTO } from "../types/ShoppingCart";
 import { showError } from "../utils/toast";
+import { logger } from "../utils/logger";
 import { jwtDecode } from "jwt-decode";
 import { pdf } from '@react-pdf/renderer';
 import React from 'react';
@@ -41,6 +42,7 @@ async function handleError(resp: Response) {
     } catch {
         message = resp.statusText;
     }
+    logger.error(`API Error on ${resp.url} - Status: ${resp.status}`, message);
     showError(new Error(message));
     throw new Error(message);
 }
@@ -49,10 +51,13 @@ async function authFetch(url: string, options: RequestInit = {}) {
     const token = window.localStorage.getItem("authToken");
 
     if (!token || isTokenExpired(token)) {
-        console.warn("Token expired or missing. Logging out...");
+        logger.warn("Auth token expired or missing. Triggering logout.");
         logout();
         throw new Error("Session expired. Please login again.");
     }
+
+    const method = options.method || 'GET';
+    logger.info(`Frontend API Request: ${method} ${url}`);
 
     const resp = await fetch(url, {
         ...options,
@@ -64,6 +69,7 @@ async function authFetch(url: string, options: RequestInit = {}) {
     });
 
     if (resp.status === 401) {
+        logger.warn(`Unauthorized API call detected on ${url}. Triggering logout.`);
         logout();
         throw new Error("Unauthorized");
     }
@@ -154,7 +160,7 @@ export async function checkRequestStatus(email: string): Promise<string> {
 }
 
 export async function fetchMe() {
-    const resp = await authFetch(`${BACKEND_URL}/auth/me`);
+    const resp = await authFetch(`${BACKEND_URL}/me`);
     if (!resp.ok) throw new Error("Not authenticated");
     return resp.json();
 }
@@ -520,27 +526,27 @@ export async function modifyClientOrder(orderId: number, updatedData: CheckoutRe
 }
 
 export async function claimClient(clientId: number): Promise<void> {
-    const resp = await authFetch(`${BACKEND_URL}/employees/claim-client/${clientId}`, {
+    const resp = await authFetch(`${BACKEND_URL}/client-management/claim-client/${clientId}`, {
         method: "PUT"
     });
     if (!resp.ok) await handleError(resp);
 }
 
 export async function unclaimClient(clientId: number): Promise<void> {
-    const resp = await authFetch(`${BACKEND_URL}/employees/unclaim-client/${clientId}`, {
+    const resp = await authFetch(`${BACKEND_URL}/client-management/unclaim-client/${clientId}`, {
         method: "PUT"
     });
     if (!resp.ok) await handleError(resp);
 }
 
 export async function fetchMyClients(): Promise<AccountType[]> {
-    const resp = await authFetch(`${BACKEND_URL}/employees/my-clients`, { method: "GET" });
+    const resp = await authFetch(`${BACKEND_URL}/client-management/my-clients`, { method: "GET" });
     if (!resp.ok) await handleError(resp);
     return resp.json();
 }
 
 export async function fetchUnassignedClients(): Promise<AccountType[]> {
-    const resp = await authFetch(`${BACKEND_URL}/employees/unassigned-clients`, { method: "GET" });
+    const resp = await authFetch(`${BACKEND_URL}/client-management/unassigned-clients`, { method: "GET" });
     if (!resp.ok) await handleError(resp);
     return resp.json();
 }

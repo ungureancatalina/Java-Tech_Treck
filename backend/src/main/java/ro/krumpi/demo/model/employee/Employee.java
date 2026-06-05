@@ -2,7 +2,7 @@ package ro.krumpi.demo.model.employee;
 
 import jakarta.persistence.*;
 import lombok.*;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 
 @Entity
 @Getter

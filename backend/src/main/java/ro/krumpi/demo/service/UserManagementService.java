@@ -2,8 +2,8 @@ package ro.krumpi.demo.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ro.krumpi.demo.model.auth.Role;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.Role;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.repository.UserAccountRepository;
 
 import java.util.List;
@@ -54,6 +54,23 @@ public class UserManagementService {
         }
 
         client.setManagedBy(employee);
+        userAccountRepository.save(client);
+    }
+
+    // Elimină un client din lista unui employee
+    @Transactional
+    public void unclaimClient(Long employeeUserId, Long clientUserId) {
+        UserAccount employee = userAccountRepository.findById(employeeUserId)
+                .orElseThrow(() -> new RuntimeException("Employee not found"));
+
+        UserAccount client = userAccountRepository.findById(clientUserId)
+                .orElseThrow(() -> new RuntimeException("Client not found"));
+
+        if (client.getManagedBy() == null || !client.getManagedBy().getId().equals(employee.getId())) {
+            throw new RuntimeException("This client is not assigned to you!");
+        }
+
+        client.setManagedBy(null);
         userAccountRepository.save(client);
     }
 }

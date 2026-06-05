@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchUnassignedClients, fetchMyClients, claimClient } from '../../api/backend';
+import { fetchUnassignedClients, fetchMyClients, claimClient, unclaimClient } from '../../api/backend';
 import { showSuccess, showError } from '../../utils/toast';
 
 interface UserAccountClient {
@@ -51,10 +51,19 @@ export function AssignClientsPage() {
         try {
             await claimClient(clientId);
             showSuccess("Client claimed successfully!");
-
             setRefreshTrigger(prev => prev + 1);
         } catch (error) {
             showError(error instanceof Error ? error.message : "Error claiming client");
+        }
+    };
+
+    const handleUnclaim = async (clientId: number) => {
+        try {
+            await unclaimClient(clientId);
+            showSuccess("Client unassigned successfully!");
+            setRefreshTrigger(prev => prev + 1);
+        } catch (error) {
+            showError(error instanceof Error ? error.message : "Error unassigning client");
         }
     };
 
@@ -177,10 +186,18 @@ export function AssignClientsPage() {
                         <div key={c.id} style={styles.clientCard}>
                             <div style={styles.clientInfo}>
                                 <span style={styles.username}>{c.username}</span>
+                                <div style={styles.statusBadge}>
+                                    Assigned
+                                </div>
                             </div>
-                            <div style={styles.statusBadge}>
-                                Assigned
-                            </div>
+                            <button
+                                style={{...styles.btnClaim, backgroundColor: '#d32f2f'}}
+                                onClick={() => handleUnclaim(c.id)}
+                                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#b71c1c'}
+                                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#d32f2f'}
+                            >
+                                Unclaim
+                            </button>
                         </div>
                     ))
                 )}

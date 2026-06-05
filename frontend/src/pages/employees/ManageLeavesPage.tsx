@@ -62,6 +62,8 @@ export default function ManageLeavesPage() {
                         employeeName: req.employee ? `${req.employee.firstName} ${req.employee.lastName}` : `Employee ID ${req.employee}`,
                         period: `${req.startDate} -> ${req.endDate}`,
                         days: req.requestedDays,
+                        type: req.leaveType,
+                        reason: req.reason,
                         status: req.status
                     }))}
                     columns={[
@@ -69,6 +71,8 @@ export default function ManageLeavesPage() {
                         { label: "Employee", key: "employeeName" },
                         { label: "Period", key: "period" },
                         { label: "Days", key: "days" },
+                        { label: "Type", key: "type" },
+                        { label: "Reason", key: "reason" },
                         { label: "Status", key: "status" }
                     ]}
                     onEdit={handleApprove}

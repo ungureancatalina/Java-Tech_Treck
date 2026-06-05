@@ -5,8 +5,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import ro.krumpi.demo.model.auth.Role;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.Role;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.repository.UserAccountRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -28,8 +28,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import ro.krumpi.demo.model.auth.Role;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.Role;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.repository.UserAccountRepository;
 
 import java.util.List;
@@ -61,6 +61,8 @@ public class SecurityConfig {
                         // Public Endpoints
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
                         .requestMatchers("/api/account-requests/**").permitAll()
+                        .requestMatchers("/api/me").authenticated()
+                        .requestMatchers("/api/leave/all").hasAnyRole("ADMIN", "EMPLOYEE")
 
                         //accesul pt. bilant la admin & employees
                         .requestMatchers(HttpMethod.GET, "/api/invoices/balance").hasAnyRole("EMPLOYEE", "ADMIN")
@@ -90,13 +92,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/orders", "/api/orders/**").hasAnyRole("USER", "EMPLOYEE", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/orders/*/deliver").hasRole("ADMIN")
 
-
-
                         .requestMatchers(HttpMethod.GET, "/api/employees", "/api/employees/**").hasAnyRole("EMPLOYEE", "ADMIN")
                         .requestMatchers("/api/employees/**").hasRole("ADMIN")
-                        .requestMatchers("/api/employees/unassigned-clients").hasAnyRole("EMPLOYEE", "ADMIN")
-                        .requestMatchers("/api/employees/*/my-clients").hasAnyRole("EMPLOYEE", "ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/api/employees/*/claim-client/*").hasAnyRole("EMPLOYEE", "ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(rateLimitingFilter, UsernamePasswordAuthenticationFilter.class)

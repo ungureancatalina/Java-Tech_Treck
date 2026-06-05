@@ -19,7 +19,18 @@ export default function AccountsPage() {
 
     useEffect(() => {
         fetchAccounts()
-            .then(setAccounts)
+            .then(data => {
+                // Map the backend AccountDTO to the frontend AccountType
+                const mappedAccounts: AccountType[] = data.map((acc: any) => ({
+                    id: acc.id,
+                    firstName: "N/A", // Backend AccountDTO doesn't provide these
+                    lastName: "N/A",
+                    email: acc.username, // In your system, username is the email
+                    status: "REGISTERED",
+                    assignedRole: acc.role
+                }));
+                setAccounts(mappedAccounts);
+            })
             .catch(showError);
     }, []);
 
