@@ -6,7 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ro.krumpi.demo.dto.shopping.AddToCartRequest;
 import ro.krumpi.demo.dto.stock.ShoppingCartDTO;
 import ro.krumpi.demo.mapper.ShoppingCartMapper;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.stock.CartItem;
 import ro.krumpi.demo.model.stock.ShoppingCart;
 import ro.krumpi.demo.model.stock.Product;

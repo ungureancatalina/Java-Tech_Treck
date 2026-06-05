@@ -1,55 +1,751 @@
-2026-05-04 12:35:00 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
-2026-05-04 12:35:00 [main] INFO  ro.krumpi.demo.DemoApplication - Starting DemoApplication using Java 21.0.5 with PID 32896 (C:\Users\ungur\OneDrive\Documente\cata\proiecte personale\NTT_proiect\backend\target\classes started by ungur in C:\Users\ungur\OneDrive\Documente\cata\proiecte personale\NTT_proiect\backend)
-2026-05-04 12:35:00 [main] DEBUG ro.krumpi.demo.DemoApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
-2026-05-04 12:35:00 [main] INFO  ro.krumpi.demo.DemoApplication - No active profile set, falling back to 1 default profile: "default"
-2026-05-04 12:35:01 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-05-04 12:35:01 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 115 ms. Found 10 JPA repository interfaces.
-2026-05-04 12:35:02 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
-2026-05-04 12:35:02 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
-2026-05-04 12:35:02 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-05-04 12:35:02 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
-2026-05-04 12:35:02 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-05-04 12:35:02 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1639 ms
-2026-05-04 12:35:02 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-05-04 12:35:02 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@48a46b0f
-2026-05-04 12:35:02 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-05-04 12:35:02 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/krumpi_db (PostgreSQL 17.0)
-2026-05-04 12:35:02 [main] WARN  o.f.c.i.database.base.Database - Flyway upgrade recommended: PostgreSQL 17.0 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 16.
-2026-05-04 12:35:02 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 12 migrations (execution time 00:00.042s)
-2026-05-04 12:35:02 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 12
-2026-05-04 12:35:02 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
-2026-05-04 12:35:02 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-05-04 12:35:02 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
-2026-05-04 12:35:02 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-05-04 12:35:03 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-05-04 12:35:03 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-05-04 12:35:04 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-05-04 12:35:04 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-05-04 12:35:04 [main] DEBUG r.k.d.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
-2026-05-04 12:35:04 [main] DEBUG r.k.demo.config.RateLimitingFilter - Filter 'rateLimitingFilter' configured for use
-2026-05-04 12:35:04 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
-2026-05-04 12:35:04 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
-2026-05-04 12:35:04 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-05-04 12:35:05 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-05-04 12:35:05 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
-2026-05-04 12:35:05 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
-2026-05-04 12:35:05 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-05-04 12:35:05 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-05-04 12:35:05 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-05-04 12:35:05 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-05-04 12:35:05 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
-
-***************************
-APPLICATION FAILED TO START
-***************************
-
-Description:
-
-Web server failed to start. Port 8081 was already in use.
-
-Action:
-
-Identify and stop the process that's listening on port 8081 or configure this application to listen on another port.
-
+2026-06-05 08:19:27 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-05 08:19:27 [main] INFO  ro.krumpi.demo.DemoApplication - Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 1 (/app/app.jar started by root in /app)
+2026-06-05 08:19:27 [main] DEBUG ro.krumpi.demo.DemoApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-06-05 08:19:27 [main] INFO  ro.krumpi.demo.DemoApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-05 08:19:29 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05 08:19:29 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 104 ms. Found 10 JPA repository interfaces.
+2026-06-05 08:19:30 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-06-05 08:19:30 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:19:30 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-05 08:19:30 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-06-05 08:19:30 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-05 08:19:30 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3096 ms
+2026-06-05 08:19:31 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-05 08:19:31 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2b2a4332
+2026-06-05 08:19:31 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-05 08:19:31 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://db:5432/krumpi_db (PostgreSQL 15.17)
+2026-06-05 08:19:31 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 13 migrations (execution time 00:00.060s)
+2026-06-05 08:19:31 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 12
+2026-06-05 08:19:31 [main] INFO  o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - update passwords and leaves"
+2026-06-05 08:19:31 [main] INFO  o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v13 (execution time 00:00.050s)
+2026-06-05 08:19:32 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-05 08:19:32 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-05 08:19:32 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-05 08:19:32 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05 08:19:32 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-05 08:19:34 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05 08:19:34 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:19:34 [main] DEBUG r.k.d.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-06-05 08:19:34 [main] DEBUG r.k.demo.config.RateLimitingFilter - Filter 'rateLimitingFilter' configured for use
+2026-06-05 08:19:34 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05 08:19:35 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-06-05 08:19:35 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-06-05 08:19:35 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-05 08:19:36 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:19:36 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-06-05 08:19:36 [main] INFO  ro.krumpi.demo.DemoApplication - Started DemoApplication in 9.647 seconds (process running for 10.439)
+2026-06-05 08:20:40 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-05 08:20:40 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-05 08:20:40 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-05 08:20:40 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ ec792972] POST /api/auth/login - IP: 172.18.0.7
+2026-06-05 08:20:40 [http-nio-8081-exec-1] INFO  r.k.demo.controller.AuthController - LOGIN_ATTEMPT: Attempting login for user: employee@krumpi.ro
+2026-06-05 08:20:41 [http-nio-8081-exec-1] INFO  r.k.demo.controller.AuthController - LOGIN_SUCCESS: User employee@krumpi.ro logged in successfully with role EMPLOYEE
+2026-06-05 08:20:41 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES ec792972] POST /api/auth/login - Status: 200 - 283ms
+2026-06-05 08:20:41 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ ffbe0bf5] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:20:41 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES ffbe0bf5] GET /api/products - Status: 200 - 26ms
+2026-06-05 08:20:44 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 491659c0] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:20:44 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ f03d649a] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:20:44 [http-nio-8081-exec-3] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:20:44 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES f03d649a] GET /api/history/admin/all-user-orders - Status: 200 - 19ms
+2026-06-05 08:20:44 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 491659c0] GET /api/orders - Status: 200 - 67ms
+2026-06-05 08:20:45 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 5ee6fa2f] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:20:45 [http-nio-8081-exec-5] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:20:45 [http-nio-8081-exec-5] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 3 accounts in database
+2026-06-05 08:20:45 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:20:45 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:20:45 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:20:45 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 5ee6fa2f] GET /api/admin/accounts - Status: 200 - 11ms
+2026-06-05 08:20:46 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 30ae3992] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:20:46 [http-nio-8081-exec-6] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:20:46 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ dc2f73b1] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:20:46 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES dc2f73b1] GET /api/history/admin/all-user-orders - Status: 200 - 4ms
+2026-06-05 08:20:46 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 30ae3992] GET /api/orders - Status: 200 - 13ms
+2026-06-05 08:20:46 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 7abcd783] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:20:46 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 7abcd783] GET /api/employees/2 - Status: 200 - 12ms
+2026-06-05 08:20:46 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 796ea021] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:20:46 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 796ea021] GET /api/leave/employee/2 - Status: 200 - 8ms
+2026-06-05 08:20:51 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 7d0c1b9a] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:20:51 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 7d0c1b9a] GET /api/employees/2 - Status: 200 - 4ms
+2026-06-05 08:20:51 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ cbe52bf5] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:20:51 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES cbe52bf5] GET /api/leave/employee/2 - Status: 200 - 5ms
+2026-06-05 08:20:54 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 38ac0c02] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:20:54 [http-nio-8081-exec-2] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:20:54 [http-nio-8081-exec-2] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 3 accounts in database
+2026-06-05 08:20:54 [http-nio-8081-exec-2] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:20:54 [http-nio-8081-exec-2] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:20:54 [http-nio-8081-exec-2] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:20:54 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 38ac0c02] GET /api/admin/accounts - Status: 200 - 7ms
+2026-06-05 08:20:55 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 13629b01] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:20:55 [http-nio-8081-exec-4] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:20:55 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 9e5f2764] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:20:55 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 9e5f2764] GET /api/history/admin/all-user-orders - Status: 200 - 4ms
+2026-06-05 08:20:55 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 13629b01] GET /api/orders - Status: 200 - 15ms
+2026-06-05 08:21:23 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 265c9b87] POST /api/auth/login - IP: 172.18.0.7
+2026-06-05 08:21:23 [http-nio-8081-exec-5] INFO  r.k.demo.controller.AuthController - LOGIN_ATTEMPT: Attempting login for user: user@krumpi.ro
+2026-06-05 08:21:23 [http-nio-8081-exec-5] INFO  r.k.demo.controller.AuthController - LOGIN_SUCCESS: User user@krumpi.ro logged in successfully with role USER
+2026-06-05 08:21:23 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 265c9b87] POST /api/auth/login - Status: 200 - 66ms
+2026-06-05 08:21:23 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ c83e5398] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:21:23 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2b7333dd] GET /api/invoices/my-pending - IP: 172.18.0.7
+2026-06-05 08:21:23 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES c83e5398] GET /api/products - Status: 200 - 5ms
+2026-06-05 08:21:23 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2b7333dd] GET /api/invoices/my-pending - Status: 200 - 14ms
+2026-06-05 08:21:26 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 89be6ad6] GET /api/invoices/my-pending - IP: 172.18.0.7
+2026-06-05 08:21:26 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 80710f2f] GET /api/cart - IP: 172.18.0.7
+2026-06-05 08:21:26 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 89be6ad6] GET /api/invoices/my-pending - Status: 200 - 7ms
+2026-06-05 08:21:26 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 80710f2f] GET /api/cart - Status: 200 - 64ms
+2026-06-05 08:21:26 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 0c45ae7a] GET /api/history/orders - IP: 172.18.0.7
+2026-06-05 08:21:26 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 5024d1ef] GET /api/history/payments - IP: 172.18.0.7
+2026-06-05 08:21:26 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 0c45ae7a] GET /api/history/orders - Status: 200 - 7ms
+2026-06-05 08:21:26 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 5024d1ef] GET /api/history/payments - Status: 200 - 9ms
+2026-06-05 08:21:28 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ eb7a227f] GET /api/history/orders - IP: 172.18.0.7
+2026-06-05 08:21:28 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES eb7a227f] GET /api/history/orders - Status: 200 - 11ms
+2026-06-05 08:23:36 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:23:36 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-05 08:23:36 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-05 08:23:41 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-05 08:23:42 [main] INFO  ro.krumpi.demo.DemoApplication - Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 1 (/app/app.jar started by root in /app)
+2026-06-05 08:23:42 [main] DEBUG ro.krumpi.demo.DemoApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-06-05 08:23:42 [main] INFO  ro.krumpi.demo.DemoApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-05 08:23:43 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05 08:23:43 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 109 ms. Found 10 JPA repository interfaces.
+2026-06-05 08:23:44 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-06-05 08:23:44 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:23:44 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-05 08:23:44 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-06-05 08:23:45 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-05 08:23:45 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2834 ms
+2026-06-05 08:23:45 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-05 08:23:45 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2296127
+2026-06-05 08:23:45 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-05 08:23:45 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://db:5432/krumpi_db (PostgreSQL 15.17)
+2026-06-05 08:23:46 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 13 migrations (execution time 00:00.054s)
+2026-06-05 08:23:46 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 13
+2026-06-05 08:23:46 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-06-05 08:23:46 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-05 08:23:46 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-05 08:23:46 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-05 08:23:46 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05 08:23:46 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-05 08:23:48 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05 08:23:48 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:23:48 [main] DEBUG r.k.d.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-06-05 08:23:48 [main] DEBUG r.k.demo.config.RateLimitingFilter - Filter 'rateLimitingFilter' configured for use
+2026-06-05 08:23:48 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05 08:23:49 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-06-05 08:23:49 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-06-05 08:23:49 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-05 08:23:50 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:23:50 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-06-05 08:23:50 [main] INFO  ro.krumpi.demo.DemoApplication - Started DemoApplication in 8.964 seconds (process running for 9.762)
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2a086573] POST /api/auth/login - IP: 172.18.0.7
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  r.k.demo.controller.AuthController - LOGIN_ATTEMPT: Attempting login for user: admin@krumpi.ro
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  r.k.demo.controller.AuthController - LOGIN_BYPASS: Bypassing BCrypt for admin user: admin@krumpi.ro
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  r.k.demo.controller.AuthController - LOGIN_SUCCESS: Admin admin@krumpi.ro logged in via bypass
+2026-06-05 08:25:01 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2a086573] POST /api/auth/login - Status: 200 - 182ms
+2026-06-05 08:25:01 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ eca22476] GET /api/admin/account-requests - IP: 172.18.0.7
+2026-06-05 08:25:01 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES eca22476] GET /api/admin/account-requests - Status: 200 - 17ms
+2026-06-05 08:25:03 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ c6f726fb] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:25:03 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:25:03 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 3 accounts in database
+2026-06-05 08:25:03 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:25:03 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:25:03 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:25:03 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES c6f726fb] GET /api/admin/accounts - Status: 200 - 13ms
+2026-06-05 08:25:04 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 24663faa] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:25:04 [http-nio-8081-exec-4] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:25:04 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 6a6f15e0] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:25:04 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 6a6f15e0] GET /api/history/admin/all-user-orders - Status: 200 - 6ms
+2026-06-05 08:25:04 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 24663faa] GET /api/orders - Status: 200 - 38ms
+2026-06-05 08:25:05 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ dbc088dc] GET /api/leave/all - IP: 172.18.0.7
+2026-06-05 08:25:05 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES dbc088dc] GET /api/leave/all - Status: 200 - 7ms
+2026-06-05 08:25:05 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ c57654a0] GET /api/employees - IP: 172.18.0.7
+2026-06-05 08:25:05 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES c57654a0] GET /api/employees - Status: 200 - 8ms
+2026-06-05 08:25:06 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 54cce5ef] GET /api/leave/all - IP: 172.18.0.7
+2026-06-05 08:25:06 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 54cce5ef] GET /api/leave/all - Status: 200 - 4ms
+2026-06-05 08:25:07 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 8b32e138] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:25:07 [http-nio-8081-exec-9] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:25:07 [http-nio-8081-exec-9] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 3 accounts in database
+2026-06-05 08:25:07 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:25:07 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:25:07 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:25:07 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 8b32e138] GET /api/admin/accounts - Status: 200 - 8ms
+2026-06-05 08:25:08 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 3436ff57] GET /api/admin/account-requests - IP: 172.18.0.7
+2026-06-05 08:25:08 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 3436ff57] GET /api/admin/account-requests - Status: 200 - 5ms
+2026-06-05 08:27:09 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:27:09 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-05 08:27:09 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-05 08:27:13 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-05 08:27:13 [main] INFO  ro.krumpi.demo.DemoApplication - Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 1 (/app/app.jar started by root in /app)
+2026-06-05 08:27:13 [main] DEBUG ro.krumpi.demo.DemoApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-06-05 08:27:13 [main] INFO  ro.krumpi.demo.DemoApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-05 08:27:14 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05 08:27:14 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 88 ms. Found 10 JPA repository interfaces.
+2026-06-05 08:27:15 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-06-05 08:27:15 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:27:15 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-05 08:27:15 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-06-05 08:27:15 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-05 08:27:15 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2484 ms
+2026-06-05 08:27:16 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-05 08:27:16 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7e747037
+2026-06-05 08:27:16 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-05 08:27:16 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://db:5432/krumpi_db (PostgreSQL 15.17)
+2026-06-05 08:27:16 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 14 migrations (execution time 00:00.049s)
+2026-06-05 08:27:16 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 13
+2026-06-05 08:27:16 [main] INFO  o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - seed data"
+2026-06-05 08:27:16 [main] INFO  o.f.core.internal.command.DbMigrate - Successfully applied 1 migration to schema "public", now at version v14 (execution time 00:00.047s)
+2026-06-05 08:27:17 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-05 08:27:17 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-05 08:27:17 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-05 08:27:17 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05 08:27:17 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-05 08:27:19 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05 08:27:19 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:27:19 [main] DEBUG r.k.d.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-06-05 08:27:19 [main] DEBUG r.k.demo.config.RateLimitingFilter - Filter 'rateLimitingFilter' configured for use
+2026-06-05 08:27:19 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05 08:27:19 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-06-05 08:27:19 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-06-05 08:27:20 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-05 08:27:20 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:27:20 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-06-05 08:27:20 [main] INFO  ro.krumpi.demo.DemoApplication - Started DemoApplication in 8.377 seconds (process running for 9.085)
+2026-06-05 08:27:46 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-05 08:27:46 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-05 08:27:46 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-06-05 08:27:46 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 8a3ae577] POST /api/auth/login - IP: 172.18.0.7
+2026-06-05 08:27:46 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b14f5925] POST /api/auth/login - IP: 172.18.0.7
+2026-06-05 08:27:46 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 8a3ae577] POST /api/auth/login - Status: 200 - 286ms
+2026-06-05 08:27:46 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b14f5925] POST /api/auth/login - Status: 200 - 72ms
+2026-06-05 08:27:47 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b13d5227] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:27:47 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 65ea2193] GET /api/invoices/my-pending - IP: 172.18.0.7
+2026-06-05 08:27:47 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 65ea2193] GET /api/invoices/my-pending - Status: 200 - 23ms
+2026-06-05 08:27:47 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b13d5227] GET /api/products - Status: 200 - 31ms
+2026-06-05 08:27:49 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 897740c1] GET /api/cart - IP: 172.18.0.7
+2026-06-05 08:27:49 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 90e9b8cb] GET /api/invoices/my-pending - IP: 172.18.0.7
+2026-06-05 08:27:49 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 90e9b8cb] GET /api/invoices/my-pending - Status: 200 - 10ms
+2026-06-05 08:27:49 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 897740c1] GET /api/cart - Status: 200 - 44ms
+2026-06-05 08:27:49 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 431ddd28] GET /api/history/orders - IP: 172.18.0.7
+2026-06-05 08:27:49 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 803cfcb3] GET /api/history/payments - IP: 172.18.0.7
+2026-06-05 08:27:49 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 431ddd28] GET /api/history/orders - Status: 200 - 8ms
+2026-06-05 08:27:49 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 803cfcb3] GET /api/history/payments - Status: 200 - 9ms
+2026-06-05 08:27:50 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 0cfa2d13] GET /api/history/orders - IP: 172.18.0.7
+2026-06-05 08:27:50 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 0cfa2d13] GET /api/history/orders - Status: 200 - 12ms
+2026-06-05 08:27:51 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 4ba70754] GET /api/history/payments - IP: 172.18.0.7
+2026-06-05 08:27:51 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2f8efe84] GET /api/history/orders - IP: 172.18.0.7
+2026-06-05 08:27:51 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 4ba70754] GET /api/history/payments - Status: 200 - 15ms
+2026-06-05 08:27:51 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2f8efe84] GET /api/history/orders - Status: 200 - 22ms
+2026-06-05 08:27:52 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 71a8d5b9] GET /api/invoices/my-pending - IP: 172.18.0.7
+2026-06-05 08:27:52 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 0fe0e3db] GET /api/cart - IP: 172.18.0.7
+2026-06-05 08:27:52 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 71a8d5b9] GET /api/invoices/my-pending - Status: 200 - 12ms
+2026-06-05 08:27:52 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 0fe0e3db] GET /api/cart - Status: 200 - 16ms
+2026-06-05 08:27:57 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 37be6f8d] POST /api/auth/login - IP: 172.18.0.7
+2026-06-05 08:27:57 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 37be6f8d] POST /api/auth/login - Status: 200 - 9ms
+2026-06-05 08:27:57 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 090e36db] GET /api/admin/account-requests - IP: 172.18.0.7
+2026-06-05 08:27:57 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 090e36db] GET /api/admin/account-requests - Status: 200 - 11ms
+2026-06-05 08:28:00 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 5962757d] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:28:00 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 529cd973] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:28:00 [http-nio-8081-exec-6] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:28:00 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 529cd973] GET /api/history/admin/all-user-orders - Status: 200 - 10ms
+2026-06-05 08:28:00 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 5962757d] GET /api/orders - Status: 400 - 26ms
+2026-06-05 08:28:01 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ a496cddd] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:28:01 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES a496cddd] GET /api/products - Status: 200 - 8ms
+2026-06-05 08:28:01 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ e89a4e79] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:28:01 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b302dde0] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:28:01 [http-nio-8081-exec-1] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:28:01 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES e89a4e79] GET /api/history/admin/all-user-orders - Status: 200 - 6ms
+2026-06-05 08:28:01 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b302dde0] GET /api/orders - Status: 400 - 13ms
+2026-06-05 08:28:03 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 1db446b7] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:28:03 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 1db446b7] GET /api/products - Status: 200 - 6ms
+2026-06-05 08:28:04 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 1bb8cc23] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:28:04 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ ffa51e78] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:28:04 [http-nio-8081-exec-4] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:28:04 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 1bb8cc23] GET /api/history/admin/all-user-orders - Status: 200 - 9ms
+2026-06-05 08:28:04 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES ffa51e78] GET /api/orders - Status: 400 - 15ms
+2026-06-05 08:28:04 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 474dcc42] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:28:04 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:28:04 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:28:04 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:28:04 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 474dcc42] GET /api/admin/accounts - Status: 200 - 11ms
+2026-06-05 08:28:04 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 0976c099] GET /api/leave/all - IP: 172.18.0.7
+2026-06-05 08:28:04 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 0976c099] GET /api/leave/all - Status: 400 - 12ms
+2026-06-05 08:28:18 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 40237ffc] GET /api/employees - IP: 172.18.0.7
+2026-06-05 08:28:18 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 40237ffc] GET /api/employees - Status: 200 - 14ms
+2026-06-05 08:28:20 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 9955ec2e] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:28:20 [http-nio-8081-exec-6] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:28:20 [http-nio-8081-exec-6] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:28:20 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:28:20 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 9955ec2e] GET /api/admin/accounts - Status: 200 - 32ms
+2026-06-05 08:28:21 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 16102195] GET /api/admin/account-requests - IP: 172.18.0.7
+2026-06-05 08:28:21 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 16102195] GET /api/admin/account-requests - Status: 200 - 10ms
+2026-06-05 08:28:22 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 90d4b19c] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:28:22 [http-nio-8081-exec-9] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:28:22 [http-nio-8081-exec-9] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:28:22 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:28:22 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 90d4b19c] GET /api/admin/accounts - Status: 200 - 8ms
+2026-06-05 08:28:46 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ cc755c57] GET /api/admin/account-requests - IP: 172.18.0.7
+2026-06-05 08:28:46 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES cc755c57] GET /api/admin/account-requests - Status: 200 - 5ms
+2026-06-05 08:28:52 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 107b7774] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:28:52 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:28:52 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:28:52 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:28:52 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 107b7774] GET /api/admin/accounts - Status: 200 - 14ms
+2026-06-05 08:28:53 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 67677c22] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:28:53 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ a12dacb9] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:28:53 [http-nio-8081-exec-2] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:28:53 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES a12dacb9] GET /api/history/admin/all-user-orders - Status: 200 - 4ms
+2026-06-05 08:28:53 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 67677c22] GET /api/orders - Status: 400 - 7ms
+2026-06-05 08:28:54 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2c74856d] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:28:54 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2c74856d] GET /api/products - Status: 200 - 8ms
+2026-06-05 08:28:54 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2e87ab17] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:28:54 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 477df6b4] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:28:54 [http-nio-8081-exec-5] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:28:54 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 477df6b4] GET /api/history/admin/all-user-orders - Status: 200 - 7ms
+2026-06-05 08:28:54 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2e87ab17] GET /api/orders - Status: 400 - 12ms
+2026-06-05 08:29:03 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 454e4249] POST /api/auth/login - IP: 172.18.0.7
+2026-06-05 08:29:03 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 454e4249] POST /api/auth/login - Status: 200 - 67ms
+2026-06-05 08:29:03 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ c378ead9] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:29:03 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES c378ead9] GET /api/products - Status: 200 - 5ms
+2026-06-05 08:29:11 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 84decb48] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:29:11 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ e1e733b9] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:29:11 [http-nio-8081-exec-9] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:29:11 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 84decb48] GET /api/history/admin/all-user-orders - Status: 200 - 7ms
+2026-06-05 08:29:11 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES e1e733b9] GET /api/orders - Status: 400 - 16ms
+2026-06-05 08:29:12 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 24c0ccd9] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:29:12 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:29:12 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:29:12 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:29:12 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 24c0ccd9] GET /api/admin/accounts - Status: 200 - 8ms
+2026-06-05 08:29:13 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ e2013b74] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:29:13 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ de27c869] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:29:13 [http-nio-8081-exec-4] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:29:13 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES e2013b74] GET /api/history/admin/all-user-orders - Status: 200 - 9ms
+2026-06-05 08:29:13 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES de27c869] GET /api/orders - Status: 400 - 17ms
+2026-06-05 08:29:13 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ a4e17f95] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:29:13 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:29:13 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:29:13 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:29:13 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES a4e17f95] GET /api/admin/accounts - Status: 200 - 15ms
+2026-06-05 08:29:14 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ ba244627] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:29:14 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES ba244627] GET /api/employees/2 - Status: 200 - 9ms
+2026-06-05 08:29:14 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ f9e8e162] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:29:14 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES f9e8e162] GET /api/leave/employee/2 - Status: 200 - 12ms
+2026-06-05 08:29:16 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 921ecbbe] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:29:16 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 921ecbbe] GET /api/employees/2 - Status: 200 - 6ms
+2026-06-05 08:29:16 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 9da6c38c] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:29:16 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 9da6c38c] GET /api/leave/employee/2 - Status: 200 - 10ms
+2026-06-05 08:31:30 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:31:30 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-05 08:31:30 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-05 08:35:28 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-05 08:35:28 [main] INFO  ro.krumpi.demo.DemoApplication - Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 1 (/app/app.jar started by root in /app)
+2026-06-05 08:35:28 [main] DEBUG ro.krumpi.demo.DemoApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-06-05 08:35:28 [main] INFO  ro.krumpi.demo.DemoApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-05 08:35:30 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05 08:35:30 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 131 ms. Found 10 JPA repository interfaces.
+2026-06-05 08:35:32 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-06-05 08:35:32 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:35:32 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-05 08:35:32 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-06-05 08:35:32 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-05 08:35:32 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3334 ms
+2026-06-05 08:35:32 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-05 08:35:33 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@bf2aa32
+2026-06-05 08:35:33 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-05 08:35:33 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://db:5432/krumpi_db (PostgreSQL 15.17)
+2026-06-05 08:35:33 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 14 migrations (execution time 00:00.088s)
+2026-06-05 08:35:33 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 14
+2026-06-05 08:35:33 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-06-05 08:35:33 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-05 08:35:33 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-05 08:35:33 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-05 08:35:33 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05 08:35:33 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-05 08:35:35 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05 08:35:35 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:35:36 [main] DEBUG r.k.d.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-06-05 08:35:36 [main] DEBUG r.k.demo.config.RateLimitingFilter - Filter 'rateLimitingFilter' configured for use
+2026-06-05 08:35:36 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05 08:35:36 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-05 08:35:36 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-06-05 08:35:36 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-06-05 08:35:37 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:35:37 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-06-05 08:35:37 [main] INFO  ro.krumpi.demo.DemoApplication - Started DemoApplication in 9.768 seconds (process running for 10.633)
+2026-06-05 08:36:48 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:36:48 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-05 08:36:48 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-05 08:38:48 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-05 08:38:48 [main] INFO  ro.krumpi.demo.DemoApplication - Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 1 (/app/app.jar started by root in /app)
+2026-06-05 08:38:48 [main] DEBUG ro.krumpi.demo.DemoApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-06-05 08:38:48 [main] INFO  ro.krumpi.demo.DemoApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-05 08:38:50 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05 08:38:50 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 115 ms. Found 10 JPA repository interfaces.
+2026-06-05 08:38:51 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-06-05 08:38:51 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:38:51 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-05 08:38:51 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-06-05 08:38:51 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-05 08:38:51 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3082 ms
+2026-06-05 08:38:52 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-05 08:38:52 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5ce3409b
+2026-06-05 08:38:52 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-05 08:38:52 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://db:5432/krumpi_db (PostgreSQL 15.17)
+2026-06-05 08:38:52 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 14 migrations (execution time 00:00.082s)
+2026-06-05 08:38:53 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 14
+2026-06-05 08:38:53 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-06-05 08:38:53 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-05 08:38:53 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-05 08:38:53 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-05 08:38:53 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05 08:38:53 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-05 08:38:55 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05 08:38:55 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:38:56 [main] DEBUG r.k.d.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-06-05 08:38:56 [main] DEBUG r.k.demo.config.RateLimitingFilter - Filter 'rateLimitingFilter' configured for use
+2026-06-05 08:38:56 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05 08:38:57 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-05 08:38:57 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-06-05 08:38:57 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-06-05 08:38:57 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:38:57 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-06-05 08:38:57 [main] INFO  ro.krumpi.demo.DemoApplication - Started DemoApplication in 10.269 seconds (process running for 11.067)
+2026-06-05 08:39:00 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-05 08:39:00 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-05 08:39:00 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-06-05 08:39:00 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 1961fd83] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:00 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 316fe5e2] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:00 [http-nio-8081-exec-2] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:00 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 1961fd83] GET /api/history/admin/all-user-orders - Status: 200 - 84ms
+2026-06-05 08:39:00 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 316fe5e2] GET /api/orders - Status: 400 - 84ms
+2026-06-05 08:39:01 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ e4ee4a03] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:39:01 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:39:01 [http-nio-8081-exec-3] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:39:01 [http-nio-8081-exec-3] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:39:01 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES e4ee4a03] GET /api/admin/accounts - Status: 200 - 21ms
+2026-06-05 08:39:01 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 8aaa2bd4] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:39:01 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 8aaa2bd4] GET /api/employees/2 - Status: 200 - 26ms
+2026-06-05 08:39:01 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 67bd9074] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:39:01 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 67bd9074] GET /api/leave/employee/2 - Status: 200 - 15ms
+2026-06-05 08:39:03 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2da1579f] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:39:03 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2da1579f] GET /api/employees/2 - Status: 200 - 5ms
+2026-06-05 08:39:03 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 6c46ffb1] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:39:03 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 6c46ffb1] GET /api/leave/employee/2 - Status: 200 - 6ms
+2026-06-05 08:39:03 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ c47c4c62] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:03 [http-nio-8081-exec-8] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:03 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 4d810c06] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:03 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 4d810c06] GET /api/history/admin/all-user-orders - Status: 200 - 10ms
+2026-06-05 08:39:03 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES c47c4c62] GET /api/orders - Status: 400 - 14ms
+2026-06-05 08:39:04 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b42fe73b] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:39:04 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b42fe73b] GET /api/products - Status: 200 - 24ms
+2026-06-05 08:39:04 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 96341c67] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:04 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2e74b6a8] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:04 [http-nio-8081-exec-1] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:04 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 96341c67] GET /api/history/admin/all-user-orders - Status: 200 - 6ms
+2026-06-05 08:39:04 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2e74b6a8] GET /api/orders - Status: 400 - 12ms
+2026-06-05 08:39:05 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ f7ae84d1] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:39:05 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES f7ae84d1] GET /api/products - Status: 200 - 5ms
+2026-06-05 08:39:06 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b15f9204] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:06 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 6b3d39cd] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:06 [http-nio-8081-exec-4] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:06 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 6b3d39cd] GET /api/history/admin/all-user-orders - Status: 200 - 6ms
+2026-06-05 08:39:06 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b15f9204] GET /api/orders - Status: 400 - 10ms
+2026-06-05 08:39:08 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ e8972457] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:08 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 341e97fd] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:08 [http-nio-8081-exec-6] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:08 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES e8972457] GET /api/history/admin/all-user-orders - Status: 200 - 5ms
+2026-06-05 08:39:08 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 341e97fd] GET /api/orders - Status: 400 - 7ms
+2026-06-05 08:39:09 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 919a8e93] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:39:09 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 919a8e93] GET /api/employees/2 - Status: 200 - 7ms
+2026-06-05 08:39:09 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b1ddcd8e] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:39:09 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b1ddcd8e] GET /api/leave/employee/2 - Status: 200 - 8ms
+2026-06-05 08:39:10 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 274ed1ee] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:39:10 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:39:10 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:39:10 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:39:10 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 274ed1ee] GET /api/admin/accounts - Status: 200 - 16ms
+2026-06-05 08:39:16 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 33f6fcec] GET /api/admin/account-requests - IP: 172.18.0.7
+2026-06-05 08:39:16 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 33f6fcec] GET /api/admin/account-requests - Status: 200 - 7ms
+2026-06-05 08:39:18 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ f91295ee] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:39:18 [http-nio-8081-exec-1] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:39:18 [http-nio-8081-exec-1] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:39:18 [http-nio-8081-exec-1] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:39:18 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES f91295ee] GET /api/admin/accounts - Status: 200 - 13ms
+2026-06-05 08:39:22 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 8ff618b4] GET /api/leave/all - IP: 172.18.0.7
+2026-06-05 08:39:22 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 8ff618b4] GET /api/leave/all - Status: 400 - 12ms
+2026-06-05 08:39:23 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ f9750749] GET /api/employees - IP: 172.18.0.7
+2026-06-05 08:39:23 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES f9750749] GET /api/employees - Status: 200 - 5ms
+2026-06-05 08:39:25 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 1371fe00] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:25 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ cf370e53] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:25 [http-nio-8081-exec-4] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:25 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES cf370e53] GET /api/history/admin/all-user-orders - Status: 200 - 5ms
+2026-06-05 08:39:25 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 1371fe00] GET /api/orders - Status: 400 - 10ms
+2026-06-05 08:39:26 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2e5721c6] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:39:26 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2e5721c6] GET /api/products - Status: 200 - 5ms
+2026-06-05 08:39:26 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 17dccf57] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:39:26 [http-nio-8081-exec-9] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:39:26 [http-nio-8081-exec-9] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:39:26 [http-nio-8081-exec-9] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:39:26 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 17dccf57] GET /api/admin/accounts - Status: 200 - 9ms
+2026-06-05 08:39:27 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 1e107f82] GET /api/leave/all - IP: 172.18.0.7
+2026-06-05 08:39:27 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 1e107f82] GET /api/leave/all - Status: 400 - 9ms
+2026-06-05 08:39:38 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2129a65d] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:39:38 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:39:38 [http-nio-8081-exec-10] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:39:38 [http-nio-8081-exec-10] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:39:38 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2129a65d] GET /api/admin/accounts - Status: 200 - 15ms
+2026-06-05 08:39:39 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ d35868cb] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:39 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 3b4b0816] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:39 [http-nio-8081-exec-1] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:39 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 3b4b0816] GET /api/history/admin/all-user-orders - Status: 200 - 6ms
+2026-06-05 08:39:39 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES d35868cb] GET /api/orders - Status: 400 - 11ms
+2026-06-05 08:39:40 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 8a3df6b0] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:39:40 [http-nio-8081-exec-5] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:39:40 [http-nio-8081-exec-5] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:39:40 [http-nio-8081-exec-5] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:39:40 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 8a3df6b0] GET /api/admin/accounts - Status: 200 - 11ms
+2026-06-05 08:39:47 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ f0334a4e] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:39:47 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES f0334a4e] GET /api/products - Status: 200 - 4ms
+2026-06-05 08:39:48 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 0e18ae9a] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:39:48 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 3e812912] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:39:48 [http-nio-8081-exec-6] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:39:48 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 3e812912] GET /api/history/admin/all-user-orders - Status: 200 - 3ms
+2026-06-05 08:39:48 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 0e18ae9a] GET /api/orders - Status: 400 - 8ms
+2026-06-05 08:39:49 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ da866461] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:39:49 [http-nio-8081-exec-8] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:39:49 [http-nio-8081-exec-8] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:39:49 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:39:49 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES da866461] GET /api/admin/accounts - Status: 200 - 9ms
+2026-06-05 08:39:50 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ e8832915] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:39:50 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES e8832915] GET /api/employees/2 - Status: 200 - 6ms
+2026-06-05 08:39:50 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 2cd01d15] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:39:50 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 2cd01d15] GET /api/leave/employee/2 - Status: 200 - 5ms
+2026-06-05 08:39:52 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 5057b212] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:39:52 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 5057b212] GET /api/employees/2 - Status: 200 - 4ms
+2026-06-05 08:39:52 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 61fdc09f] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:39:52 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 61fdc09f] GET /api/leave/employee/2 - Status: 200 - 5ms
+2026-06-05 08:42:56 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ ad7a57c7] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:42:56 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES ad7a57c7] GET /api/employees/2 - Status: 200 - 7ms
+2026-06-05 08:42:56 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ eb9c428e] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:42:56 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES eb9c428e] GET /api/leave/employee/2 - Status: 200 - 11ms
+2026-06-05 08:43:15 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:43:15 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-05 08:43:15 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-06-05 08:44:59 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-05 08:44:59 [main] INFO  ro.krumpi.demo.DemoApplication - Starting DemoApplication v0.0.1-SNAPSHOT using Java 21.0.11 with PID 1 (/app/app.jar started by root in /app)
+2026-06-05 08:44:59 [main] DEBUG ro.krumpi.demo.DemoApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-06-05 08:44:59 [main] INFO  ro.krumpi.demo.DemoApplication - No active profile set, falling back to 1 default profile: "default"
+2026-06-05 08:45:01 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05 08:45:01 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 136 ms. Found 10 JPA repository interfaces.
+2026-06-05 08:45:02 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-06-05 08:45:02 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:45:02 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-06-05 08:45:02 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-06-05 08:45:02 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-06-05 08:45:02 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3105 ms
+2026-06-05 08:45:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-06-05 08:45:03 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7e747037
+2026-06-05 08:45:03 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-06-05 08:45:03 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://db:5432/krumpi_db (PostgreSQL 15.17)
+2026-06-05 08:45:04 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 14 migrations (execution time 00:00.081s)
+2026-06-05 08:45:04 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": 14
+2026-06-05 08:45:04 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2026-06-05 08:45:04 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-05 08:45:04 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-05 08:45:04 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-06-05 08:45:04 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05 08:45:04 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-05 08:45:06 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05 08:45:06 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:45:07 [main] DEBUG r.k.d.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-06-05 08:45:07 [main] DEBUG r.k.demo.config.RateLimitingFilter - Filter 'rateLimitingFilter' configured for use
+2026-06-05 08:45:07 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05 08:45:07 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-05 08:45:07 [main] INFO  o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-06-05 08:45:07 [main] WARN  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-06-05 08:45:08 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:45:08 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-06-05 08:45:08 [main] INFO  ro.krumpi.demo.DemoApplication - Started DemoApplication in 9.969 seconds (process running for 10.73)
+2026-06-05 08:45:13 [http-nio-8081-exec-2] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-05 08:45:13 [http-nio-8081-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-06-05 08:45:13 [http-nio-8081-exec-2] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-06-05 08:45:13 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 874607a8] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:45:13 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 13c3a23d] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:45:13 [http-nio-8081-exec-2] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:45:13 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 874607a8] GET /api/history/admin/all-user-orders - Status: 200 - 75ms
+2026-06-05 08:45:13 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 13c3a23d] GET /api/orders - Status: 400 - 77ms
+2026-06-05 08:45:13 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 79de7b02] GET /api/products - IP: 172.18.0.7
+2026-06-05 08:45:13 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 79de7b02] GET /api/products - Status: 200 - 20ms
+2026-06-05 08:45:13 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ a30d521f] GET /api/history/admin/all-user-orders - IP: 172.18.0.7
+2026-06-05 08:45:13 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 5d76b694] GET /api/orders - IP: 172.18.0.7
+2026-06-05 08:45:13 [http-nio-8081-exec-4] INFO  r.k.demo.controller.OrderController - ORDER_GET_ALL: Fetching all orders
+2026-06-05 08:45:13 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES a30d521f] GET /api/history/admin/all-user-orders - Status: 200 - 9ms
+2026-06-05 08:45:13 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 5d76b694] GET /api/orders - Status: 400 - 19ms
+2026-06-05 08:45:14 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ e97de4a6] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:45:14 [http-nio-8081-exec-6] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:45:14 [http-nio-8081-exec-6] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:45:14 [http-nio-8081-exec-6] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:45:14 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES e97de4a6] GET /api/admin/accounts - Status: 200 - 13ms
+2026-06-05 08:45:15 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 14796680] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:45:15 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 14796680] GET /api/employees/2 - Status: 200 - 21ms
+2026-06-05 08:45:15 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b2c5ea0b] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:45:15 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b2c5ea0b] GET /api/leave/employee/2 - Status: 200 - 25ms
+2026-06-05 08:45:17 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 7784e70c] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:45:17 [http-nio-8081-exec-10] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 7784e70c] GET /api/employees/2 - Status: 200 - 6ms
+2026-06-05 08:45:17 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 1c620ea0] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:45:17 [http-nio-8081-exec-1] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 1c620ea0] GET /api/leave/employee/2 - Status: 200 - 7ms
+2026-06-05 08:45:21 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 9c08d8e3] GET /api/employees/2 - IP: 172.18.0.7
+2026-06-05 08:45:21 [http-nio-8081-exec-2] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 9c08d8e3] GET /api/employees/2 - Status: 200 - 6ms
+2026-06-05 08:45:21 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 033517ea] GET /api/leave/employee/2 - IP: 172.18.0.7
+2026-06-05 08:45:21 [http-nio-8081-exec-3] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 033517ea] GET /api/leave/employee/2 - Status: 200 - 6ms
+2026-06-05 08:45:39 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ ad324949] GET /api/admin/account-requests - IP: 172.18.0.7
+2026-06-05 08:45:39 [http-nio-8081-exec-5] INFO  ro.krumpi.demo.config.LoggingFilter - [RES ad324949] GET /api/admin/account-requests - Status: 200 - 6ms
+2026-06-05 08:45:41 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 5dfbcc4d] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:45:41 [http-nio-8081-exec-4] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:45:41 [http-nio-8081-exec-4] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:45:41 [http-nio-8081-exec-4] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:45:41 [http-nio-8081-exec-4] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 5dfbcc4d] GET /api/admin/accounts - Status: 200 - 15ms
+2026-06-05 08:45:42 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ 9753bbcb] GET /api/employees - IP: 172.18.0.7
+2026-06-05 08:45:42 [http-nio-8081-exec-6] INFO  ro.krumpi.demo.config.LoggingFilter - [RES 9753bbcb] GET /api/employees - Status: 200 - 5ms
+2026-06-05 08:45:42 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b0f8eda9] GET /api/leave/all - IP: 172.18.0.7
+2026-06-05 08:45:42 [http-nio-8081-exec-7] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b0f8eda9] GET /api/leave/all - Status: 400 - 11ms
+2026-06-05 08:45:43 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ b29aa82f] GET /api/admin/accounts - IP: 172.18.0.7
+2026-06-05 08:45:43 [http-nio-8081-exec-8] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL: Admin requesting all registered accounts
+2026-06-05 08:45:43 [http-nio-8081-exec-8] INFO  r.k.d.controller.AccountController - ACCOUNT_GET_ALL_RESULT: Found 9 accounts in database
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=1, Username=admin@krumpi.ro, Role=ADMIN
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=2, Username=employee@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=3, Username=user@krumpi.ro, Role=USER
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=4, Username=admin2@krumpi.ro, Role=ADMIN
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=5, Username=worker1@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=6, Username=worker2@krumpi.ro, Role=EMPLOYEE
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=7, Username=client1@krumpi.ro, Role=USER
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=8, Username=client2@krumpi.ro, Role=USER
+2026-06-05 08:45:43 [http-nio-8081-exec-8] DEBUG r.k.d.controller.AccountController - ACCOUNT_FOUND: ID=9, Username=client3@krumpi.ro, Role=USER
+2026-06-05 08:45:43 [http-nio-8081-exec-8] INFO  ro.krumpi.demo.config.LoggingFilter - [RES b29aa82f] GET /api/admin/accounts - Status: 200 - 10ms
+2026-06-05 08:45:44 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [REQ ce63df53] GET /api/leave/all - IP: 172.18.0.7
+2026-06-05 08:45:44 [http-nio-8081-exec-9] INFO  ro.krumpi.demo.config.LoggingFilter - [RES ce63df53] GET /api/leave/all - Status: 400 - 6ms
+2026-06-05 08:45:53 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:45:53 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-05 08:45:53 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

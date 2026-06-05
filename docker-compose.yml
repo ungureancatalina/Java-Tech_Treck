@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   jenkins:
     build:
@@ -11,7 +9,6 @@ services:
       - "8082:8080"
     environment:
       - JENKINS_ADMIN_PASSWORD=admin
-       # aici va veti pune singuri tokenul generat in SonarQube pentru a-l putea folosi in Jenkins
       - SONAR_TOKEN=squ_354e767c8e4648d6e7a3aecd8d9d97264b9e5c48
     volumes:
       - jenkins_data:/var/jenkins_home
@@ -41,19 +38,54 @@ services:
     networks:
       - ci-net
 
-  app:
+  backend:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: krumpi_app
+    container_name: krumpi_backend
     ports:
       - "8081:8081"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/krumpi_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: catalina
+    volumes:
+      - ./backend/logs:/app/logs
     depends_on:
       - db
+    networks:
+      - ci-net
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    container_name: krumpi_auth
+    ports:
+      - "8083:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/krumpi_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: catalina
+    volumes:
+      - ./auth-service/logs:/app/logs
+    depends_on:
+      - db
+    networks:
+      - ci-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: krumpi_frontend
+    ports:
+      - "8085:80"
+    volumes:
+      - ./frontend/logs:/var/log/nginx
+    depends_on:
+      - backend
+      - auth-service
     networks:
       - ci-net
 

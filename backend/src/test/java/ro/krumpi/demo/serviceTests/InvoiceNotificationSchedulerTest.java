@@ -8,7 +8,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.shopping.InvoiceRecord;
 import ro.krumpi.demo.model.shopping.PaymentStatus;
 import ro.krumpi.demo.repository.InvoiceRecordRepository;

@@ -1,4 +1,4 @@
-package ro.krumpi.demo.model.auth;
+package ro.krumpi.common.model;
 
 public enum AccountRequestStatus {
     PENDING,

@@ -1,6 +1,6 @@
 package ro.krumpi.demo.service;
 import org.springframework.transaction.annotation.Transactional;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.stock.Product;
 import ro.krumpi.demo.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;

@@ -1,7 +1,7 @@
 package ro.krumpi.demo.service;
 
 import org.springframework.transaction.annotation.Transactional;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.employee.Employee;
 import ro.krumpi.demo.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;

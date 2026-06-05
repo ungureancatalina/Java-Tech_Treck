@@ -18,6 +18,8 @@ import java.util.List;
 @RequestMapping("/api/orders")
 public class OrderController {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OrderController.class);
+
     private final OrderService orderService;
     private final EmployeeService employeeService;
     private final ProductService productService;
@@ -34,10 +36,13 @@ public class OrderController {
     )
     @PostMapping
     public OrderDTO addOrder(@Valid @RequestBody OrderDTO orderdto) {
-
+        log.info("ORDER_CREATE_ATTEMPT: Creating new order for client: {}", orderdto.getCustomerName());
         Employee employee = employeeService
                 .getEmployeeById(orderdto.getResponsibleEmployeeId())
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElseThrow(() -> {
+                    log.error("ORDER_CREATE_ERROR: Responsible employee ID {} not found", orderdto.getResponsibleEmployeeId());
+                    return new RuntimeException("Employee not found");
+                });
 
         Order saved = orderService.addOrder(
                 OrderMapper.toOrderEntity(
@@ -47,6 +52,7 @@ public class OrderController {
                 )
         );
 
+        log.info("ORDER_CREATE_SUCCESS: Order created with ID: {}", saved.getId());
         return OrderMapper.toOrderDTO(saved);
     }
 
@@ -56,6 +62,7 @@ public class OrderController {
     )
     @GetMapping
     public List<OrderDTO> getAllOrders() {
+        log.info("ORDER_GET_ALL: Fetching all orders");
         return orderService.getAllOrders()
                 .stream()
                 .map(OrderMapper::toOrderDTO)
@@ -68,10 +75,14 @@ public class OrderController {
     )
     @GetMapping("/{id}")
     public ResponseEntity<OrderDTO> getOrderById(@PathVariable Long id) {
+        log.info("ORDER_GET_BY_ID: Fetching order with ID: {}", id);
         return orderService.getOrderById(id)
                 .map(OrderMapper::toOrderDTO)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseGet(() -> {
+                    log.warn("ORDER_NOT_FOUND: Order with ID {} does not exist", id);
+                    return ResponseEntity.notFound().build();
+                });
     }
 
     @Operation(
@@ -81,9 +92,13 @@ public class OrderController {
     @PutMapping("/{id}")
     public ResponseEntity<OrderDTO> updateOrder(@PathVariable Long id,
                                                 @Valid @RequestBody OrderDTO updatedOrder) {
+        log.info("ORDER_UPDATE_ATTEMPT: Updating order ID: {}", id);
         Employee employee = employeeService
                 .getEmployeeById(updatedOrder.getResponsibleEmployeeId())
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElseThrow(() -> {
+                    log.error("ORDER_UPDATE_ERROR: Responsible employee ID {} not found for update", updatedOrder.getResponsibleEmployeeId());
+                    return new RuntimeException("Employee not found");
+                });
 
         Order updated = orderService.updateOrder(
                 id,
@@ -94,6 +109,7 @@ public class OrderController {
                 )
         );
 
+        log.info("ORDER_UPDATE_SUCCESS: Order ID: {} updated successfully", id);
         return ResponseEntity.ok(OrderMapper.toOrderDTO(updated));
     }
 
@@ -103,7 +119,9 @@ public class OrderController {
     )
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteOrder(@PathVariable Long id) {
+        log.info("ORDER_DELETE_ATTEMPT: Deleting order ID: {}", id);
         orderService.deleteOrder(id);
+        log.info("ORDER_DELETE_SUCCESS: Order ID: {} deleted", id);
         return ResponseEntity.noContent().build();
     }
 
@@ -113,10 +131,13 @@ public class OrderController {
     )
     @PostMapping("/{id}/deliver")
     public ResponseEntity<Void> markOrderAsDelivered(@PathVariable Long id) {
+        log.info("ORDER_STATUS_CHANGE: Marking order ID: {} as delivered", id);
         try {
             orderService.markDelivered(id);
+            log.info("ORDER_STATUS_SUCCESS: Order ID: {} delivered", id);
             return ResponseEntity.ok().build();
         } catch (RuntimeException e) {
+            log.error("ORDER_STATUS_ERROR: Failed to mark order ID: {} as delivered: {}", id, e.getMessage());
             return ResponseEntity.notFound().build();
         }
     }
@@ -127,7 +148,9 @@ public class OrderController {
     )
     @PostMapping("/{id}/confirm")
     public ResponseEntity<Void> confirm(@PathVariable Long id) {
+        log.info("ORDER_STATUS_CHANGE: Confirming order ID: {}", id);
         orderService.markConfirmed(id);
+        log.info("ORDER_STATUS_SUCCESS: Order ID: {} confirmed", id);
         return ResponseEntity.ok().build();
     }
 
@@ -137,7 +160,9 @@ public class OrderController {
     )
     @PostMapping("/{id}/cancel")
     public ResponseEntity<Void> cancel(@PathVariable Long id) {
+        log.info("ORDER_STATUS_CHANGE: Canceling order ID: {}", id);
         orderService.cancel(id);
+        log.info("ORDER_STATUS_SUCCESS: Order ID: {} canceled", id);
         return ResponseEntity.ok().build();
     }
 

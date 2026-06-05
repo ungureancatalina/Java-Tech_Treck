@@ -6,10 +6,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ro.krumpi.demo.dto.account.RegisterRequestDTO;
 import ro.krumpi.demo.mapper.UserAccountMapper;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.repository.UserAccountRepository;
-import ro.krumpi.demo.model.auth.Role;
-import ro.krumpi.demo.model.auth.AccountRequestStatus;
+import ro.krumpi.common.model.Role;
+import ro.krumpi.common.model.AccountRequestStatus;
 
 import java.util.List;
 

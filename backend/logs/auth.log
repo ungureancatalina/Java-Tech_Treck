@@ -1,0 +1,9 @@
+2026-06-05 08:27:46 [http-nio-8081-exec-1] INFO  r.k.demo.controller.AuthController - LOGIN_ATTEMPT: Attempting login for user: user@krumpi.ro
+2026-06-05 08:27:46 [http-nio-8081-exec-2] INFO  r.k.demo.controller.AuthController - LOGIN_ATTEMPT: Attempting login for user: user@krumpi.ro
+2026-06-05 08:27:46 [http-nio-8081-exec-1] INFO  r.k.demo.controller.AuthController - LOGIN_SUCCESS: User user@krumpi.ro logged in successfully with role USER
+2026-06-05 08:27:46 [http-nio-8081-exec-2] INFO  r.k.demo.controller.AuthController - LOGIN_SUCCESS: User user@krumpi.ro logged in successfully with role USER
+2026-06-05 08:27:57 [http-nio-8081-exec-3] INFO  r.k.demo.controller.AuthController - LOGIN_ATTEMPT: Attempting login for user: admin@krumpi.ro
+2026-06-05 08:27:57 [http-nio-8081-exec-3] INFO  r.k.demo.controller.AuthController - LOGIN_BYPASS: Bypassing BCrypt for admin user: admin@krumpi.ro
+2026-06-05 08:27:57 [http-nio-8081-exec-3] INFO  r.k.demo.controller.AuthController - LOGIN_SUCCESS: Admin admin@krumpi.ro logged in via bypass
+2026-06-05 08:29:03 [http-nio-8081-exec-6] INFO  r.k.demo.controller.AuthController - LOGIN_ATTEMPT: Attempting login for user: employee@krumpi.ro
+2026-06-05 08:29:03 [http-nio-8081-exec-6] INFO  r.k.demo.controller.AuthController - LOGIN_SUCCESS: User employee@krumpi.ro logged in successfully with role EMPLOYEE

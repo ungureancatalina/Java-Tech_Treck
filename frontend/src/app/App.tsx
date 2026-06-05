@@ -30,6 +30,7 @@ import MyInvoicesPage from "../pages/orders/MyInvoicesPage";
 import ClientBalancePage from "../pages/orders/ClientBalancePage";
 import MyLeavesPage from "../pages/employees/MyLeavesPage.tsx";
 import ManageLeavesPage from "../pages/employees/ManageLeavesPage.tsx"
+import { AssignClientsPage } from "../pages/employees/AssignClientsPage";
 
 function App() {
     return (
@@ -75,6 +76,7 @@ function App() {
                        <Route path="/orders/new" element={<OrdersAddPage />} />
                        <Route path="/orders/:id/edit" element={<OrdersEditPage />} />
                        <Route path="/client-balance" element={<ClientBalancePage />} />
+                       <Route path="/assign-clients" element={<AssignClientsPage />} />
                     </Route>
 
                     {/* ADMIN ONLY ROUTES */}
@@ -82,9 +84,6 @@ function App() {
                         <Route path="/employees" element={<EmployeesPage />} />
                         <Route path="/employees/new" element={<EmployeesAddPage />} />
                         <Route path="/employees/:id/edit" element={<EmployeesEditPage />} />
-                        <Route path="/orders" element={<UserOrdersPage />} />
-                        <Route path="/orders/new" element={<OrdersAddPage />} />
-                        <Route path="/orders/:id/edit" element={<OrdersEditPage />} />
                         <Route path="/accounts" element={<AccountsPage />} />
                         <Route path="/accounts/:id/edit" element={<AccountsEditPage />} />
                         <Route path="/account-requests" element={<AccountRequestsPage />} />

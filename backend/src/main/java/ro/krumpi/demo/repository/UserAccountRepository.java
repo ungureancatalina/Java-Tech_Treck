@@ -1,7 +1,7 @@
 package ro.krumpi.demo.repository;
 
-import ro.krumpi.demo.model.auth.Role;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.Role;
+import ro.krumpi.common.model.UserAccount;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

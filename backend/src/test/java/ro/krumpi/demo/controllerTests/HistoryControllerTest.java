@@ -13,7 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import ro.krumpi.demo.config.JwtAuthenticationFilter;
 import ro.krumpi.demo.config.RateLimitingFilter;
 import ro.krumpi.demo.controller.HistoryController;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.shopping.InvoiceRecord;
 import ro.krumpi.demo.model.shopping.Payment;
 import ro.krumpi.demo.model.shopping.PaymentMethod;

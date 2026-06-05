@@ -2,7 +2,7 @@ package ro.krumpi.demo.model.shopping;
 
 import jakarta.persistence.*;
 import lombok.*;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

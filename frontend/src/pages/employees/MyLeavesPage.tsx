@@ -12,6 +12,8 @@ export default function MyLeavesPage() {
     const [employee, setEmployee] = useState<EmployeeType | null>(null);
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
+    const [reason, setReason] = useState("");
+    const [leaveType, setLeaveType] = useState("VACATION");
 
     const employeeId = Number(localStorage.getItem("userId"));
 
@@ -43,10 +45,12 @@ export default function MyLeavesPage() {
         }
 
         try {
-            await submitLeaveRequest({ employeeId, startDate, endDate });
+            await submitLeaveRequest({ employeeId, startDate, endDate, reason, leaveType });
             showSuccess("Leave request submitted successfully!");
             setStartDate("");
             setEndDate("");
+            setReason("");
+            setLeaveType("VACATION");
             loadData();
         } catch (error: any) {
             showError(error);
@@ -99,6 +103,21 @@ export default function MyLeavesPage() {
                                 <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} style={{ width: "100%", padding: "8px", marginTop: "5px" }} />
                             </div>
                         </div>
+                        <div style={{ display: "flex", gap: "10px" }}>
+                            <div style={{ flex: 1 }}>
+                                <label>Type:</label>
+                                <select value={leaveType} onChange={e => setLeaveType(e.target.value)} style={{ width: "100%", padding: "8px", marginTop: "5px" }}>
+                                    <option value="VACATION">Vacation</option>
+                                    <option value="SICK_LEAVE">Sick Leave</option>
+                                    <option value="UNPAID">Unpaid</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                            <div style={{ flex: 2 }}>
+                                <label>Reason:</label>
+                                <input type="text" value={reason} onChange={e => setReason(e.target.value)} placeholder="Reason for leave..." style={{ width: "100%", padding: "8px", marginTop: "5px" }} />
+                            </div>
+                        </div>
                         <button type="submit" style={{ padding: "10px", background: "#15803d", color: "white", border: "none", borderRadius: "4px", cursor: "pointer", marginTop: "10px" }}>
                             Submit Request
                         </button>
@@ -114,12 +133,16 @@ export default function MyLeavesPage() {
                         id: l.id,
                         period: `${l.startDate} -> ${l.endDate}`,
                         days: l.requestedDays,
+                        type: l.leaveType,
+                        reason: l.reason,
                         status: l.status
                     }))}
                     columns={[
                         { label: "ID", key: "id" },
                         { label: "Period", key: "period" },
                         { label: "Requested Days", key: "days" },
+                        { label: "Type", key: "type" },
+                        { label: "Reason", key: "reason" },
                         { label: "Status", key: "status" }
                     ]}
                     onDelete={handleCancel}

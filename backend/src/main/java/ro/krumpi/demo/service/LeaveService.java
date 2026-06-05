@@ -45,6 +45,8 @@ public class LeaveService {
                 .endDate(dto.getEndDate())
                 .requestedDays(requestedDays)
                 .status(LeaveStatus.PENDING)
+                .reason(dto.getReason())
+                .leaveType(dto.getLeaveType() != null ? dto.getLeaveType() : "VACATION")
                 .build();
 
         return leaveRepository.save(request);

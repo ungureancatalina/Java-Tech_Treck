@@ -2,8 +2,8 @@ package ro.krumpi.demo.mapper;
 
 import ro.krumpi.demo.dto.account.AccountRequestStatusDTO;
 import ro.krumpi.demo.dto.account.AskAccountRequestDTO;
-import ro.krumpi.demo.model.auth.AccountRequest;
-import ro.krumpi.demo.model.auth.AccountRequestStatus;
+import ro.krumpi.common.model.AccountRequest;
+import ro.krumpi.common.model.AccountRequestStatus;
 
 public class AccountRequestMapper {
 

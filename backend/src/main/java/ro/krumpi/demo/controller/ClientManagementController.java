@@ -48,13 +48,24 @@ public class ClientManagementController {
     }
 
     @Operation(summary = "Claim a client")
-    @PostMapping("/claim-client/{clientId}")
+    @PutMapping("/claim-client/{clientId}")
     public ResponseEntity<Void> claimClient(@PathVariable Long clientId, Principal principal) {
         String username = principal.getName();
         var employee = userAccountRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         userManagementService.claimClient(employee.getId(), clientId);
+        return ResponseEntity.ok().build();
+    }
+
+    @Operation(summary = "Unclaim a client")
+    @PutMapping("/unclaim-client/{clientId}")
+    public ResponseEntity<Void> unclaimClient(@PathVariable Long clientId, Principal principal) {
+        String username = principal.getName();
+        var employee = userAccountRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        userManagementService.unclaimClient(employee.getId(), clientId);
         return ResponseEntity.ok().build();
     }
 }

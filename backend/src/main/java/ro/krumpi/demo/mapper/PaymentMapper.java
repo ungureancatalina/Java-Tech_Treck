@@ -1,7 +1,7 @@
 package ro.krumpi.demo.mapper;
 
 import ro.krumpi.demo.dto.shopping.PaymentDTO;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.shopping.InvoiceRecord;
 import ro.krumpi.demo.model.shopping.Payment;
 import ro.krumpi.demo.model.shopping.PaymentMethod;

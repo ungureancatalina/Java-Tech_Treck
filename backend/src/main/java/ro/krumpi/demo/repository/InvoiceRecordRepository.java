@@ -3,7 +3,7 @@ package ro.krumpi.demo.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import ro.krumpi.demo.model.shopping.InvoiceRecord;
-import ro.krumpi.demo.model.auth.UserAccount;
+import ro.krumpi.common.model.UserAccount;
 import ro.krumpi.demo.model.shopping.PaymentStatus;
 
 import java.time.LocalDateTime;
